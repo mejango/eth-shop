@@ -56,6 +56,10 @@ FROM base AS runner
 ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     PORT=3000
+# Bounds the server's memory so sustained load cannot grow it toward the container's limit:
+# two glibc malloc arenas instead of eight per core, and a 2 GB V8 heap on top of the base stage's flags.
+ENV MALLOC_ARENA_MAX=2 \
+    NODE_OPTIONS="${NODE_OPTIONS} --max-old-space-size=2048"
 
 ARG NEXT_PUBLIC_VERSION
 ARG RAILWAY_GIT_COMMIT_SHA
